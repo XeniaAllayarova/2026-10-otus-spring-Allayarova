@@ -20,7 +20,7 @@ import static org.mockito.Mockito.*;
 class TestServiceImplTest {
 
     @Mock
-    private IOService ioService;
+    private LocalizedIOService ioService;
 
     @Mock
     private QuestionDao questionDao;
@@ -52,7 +52,7 @@ class TestServiceImplTest {
 
         TestResult result = testService.executeTestFor(student);
 
-        verify(ioService).printFormattedLine("Please answer the questions below%n");
+        verify(ioService).printLineLocalized("TestService.answer.the.questions");
 
         verify(ioService).printLine("Is there life on Mars?");
 
@@ -73,9 +73,8 @@ class TestServiceImplTest {
 
         TestResult result = testService.executeTestFor(student);
 
-        verify(ioService).printLine("");
-        verify(ioService).printFormattedLine("Please answer the questions below%n");
-        verify(ioService, times(1)).printLine(anyString());
+        verify(ioService, times(2)).printLine("");
+        verify(ioService).printLineLocalized("TestService.answer.the.questions");
 
         assertThat(result.getStudent()).isEqualTo(student);
         assertThat(result.getAnsweredQuestions()).isEmpty();

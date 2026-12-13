@@ -1,11 +1,10 @@
 package ru.otus.hw.dao;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
-import ru.otus.hw.config.TestFileNameProvider;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import ru.otus.hw.config.AppProperties;
 import ru.otus.hw.domain.Answer;
 import ru.otus.hw.domain.Question;
 import ru.otus.hw.exceptions.QuestionReadException;
@@ -16,27 +15,17 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.when;
 
+@SpringBootTest
 public class CsvQuestionDaoTest {
-    @Mock
-    private TestFileNameProvider fileNameProvider;
+    @MockitoBean
+    private AppProperties appProperties;
 
-    private AutoCloseable mocks;
+    @Autowired
     private QuestionDao questionDao;
-
-    @BeforeEach
-    void setUp() {
-        mocks = MockitoAnnotations.openMocks(this);
-        questionDao = new CsvQuestionDao(fileNameProvider);
-    }
-
-    @AfterEach
-    void tearDown() throws Exception {
-        mocks.close();
-    }
 
     @Test
     void shouldReadQuestionsFromCsv() {
-        when(fileNameProvider.getTestFileName()).thenReturn("questions.csv");
+        when(appProperties.getTestFileName()).thenReturn("questions.csv");
 
         List<Question> questions = questionDao.findAll();
 
@@ -53,7 +42,7 @@ public class CsvQuestionDaoTest {
 
     @Test
     void shouldThrowExceptionWhenFileNotFound() {
-        when(fileNameProvider.getTestFileName()).thenReturn("fileNotFound.csv");
+        when(appProperties.getTestFileName()).thenReturn("fileNotFound.csv");
 
         assertThatThrownBy(() -> questionDao.findAll())
                 .isInstanceOf(QuestionReadException.class);

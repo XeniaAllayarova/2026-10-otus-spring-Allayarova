@@ -35,7 +35,7 @@ public class TestServiceImpl implements TestService {
                 ioService.printLine(answerNum++ + ". " + answer.text());
             }
 
-            int studentAnswer = ioService.readIntForRange(1, answerList.size(), "Invalid number");
+            int studentAnswer = ioService.readIntForRangeLocalized(1, answerList.size(), "TestService.invalid.number");
             var isAnswerValid = answerList.get(studentAnswer - 1).isCorrect();
             testResult.applyAnswer(question, isAnswerValid);
         }

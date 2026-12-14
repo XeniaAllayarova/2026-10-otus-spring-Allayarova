@@ -42,7 +42,7 @@ class TestServiceImplTest {
                 new Answer("Certainly. The red UFO is from Mars. And green is from Venus", false),
                 new Answer("Absolutely not", false)));
         when(questionDao.findAll()).thenReturn(List.of(q1));
-        when(ioService.readIntForRange(anyInt(), anyInt(), anyString())).thenReturn(1);
+        when(ioService.readIntForRangeLocalized(anyInt(), anyInt(), anyString())).thenReturn(1);
 
         TestResult result = testService.executeTestFor(student);
 
